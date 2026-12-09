@@ -1,0 +1,31 @@
+8ba3c846-a2f5-43e8-a829-6f7ff102d11f/
+98f2423a-d950-45e4-a1f4-fb433ddc5058/
+target/
+.env
+Cargo.lock
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+p.js

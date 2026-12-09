@@ -1,0 +1,17 @@
+[package]
+name = "backend"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = { version = "0.8.9", features = ["macros", "multipart"] }
+chrono = { version = "0.4.45", features = ["serde"] }
+chrono-tz = "0.10.4"
+futures-util = "0.3.31"
+postgres = "0.19.14"
+serde = { version = "1.0.229", features = ["derive"] }
+sqlx = { version = "0.8.6", features = ["chrono", "postgres", "runtime-tokio-rustls", "uuid"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "process"] }
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["cors", "fs"] }
+uuid = { version = "1.29.0", features = ["serde", "v4"] }
