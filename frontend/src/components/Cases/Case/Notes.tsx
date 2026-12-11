@@ -1,78 +1,88 @@
 import { useEffect, useState } from "react";
-import type { Notes, Screenshot } from "../../../dataModels";
+import type { Notes, NoteStructured, Screenshot } from "../../../dataModels";
 import Note from "./Note";
 import NewNoteForm from "./NewNoteForm";
 
 type Props = {
 
-    notes: Notes[],
+    notes: NoteStructured[],
     screenshots: Screenshot[],
-    addNotes: (newNote: Notes) => void,
-    editNoteEntry: (entry: string, noteId: string) => void,
-    deleteNote: (id: string) => void
+    addNotes: (newNote: NoteStructured) => void,
+    editNoteEntry: (date: string, entry: string, noteId: string) => void,
+    deleteNote: (id: string, date: string) => void
     caseId: string
 }
 
 
 export default function CaseNotes({notes, screenshots, addNotes, editNoteEntry, caseId, deleteNote}: Props){
     const [addingNote, setAddingNote] = useState(false);
+    const [days, setDays] = useState([]);
+    const [dates, setDates] = useState({});
+    const [report, setReport] = useState(false);
 
     useEffect(()=>{
-        console.log(caseId);
+        notes.map(note=>{
+            setDays(prev=>{
+                if (!prev.includes(note.date)){
+                    return [...prev, note.date]
+                }
+                return prev
+            })
+        })
         
     }, [])
 
-    const presentDate = (date: string, index)=>{
-        const currentDateObj = new Date(date);
+    
 
-        console.log("made it");
-        
-        
-        const currentDateStr = currentDateObj.toLocaleString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-        })
-        const prevNote = notes[index]?.dateTime;
-        if (prevNote === undefined) {
-            return (<>
-            <p>{currentDateStr}</p>
-        </>)
-        }
-        const prevDateObj = new Date(notes[index].dateTime);
-        const prevDateStr = prevDateObj.toLocaleString("en-US", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-        })
+    const generateReport = (
+        <form action="" className="generate-note-form">
+            <div className="field">
 
-        if (prevDateStr === currentDateStr) return
-
-
-        
-
-        return (<>
-            <p>{currentDateStr}</p>
-        </>)
-    }
-
+            <label htmlFor="date">Date</label>
+            <select name="date" id="">
+                {days.map((day)=>(
+                    <option value="">{day}</option>
+                ))}
+            </select>
+                </div>
+            <div className="field">
+                <label htmlFor=""></label>
+            </div>
+        </form>
+    )
 
     
     const notesList = (
+        
         <>
-            <div className="case-notes-buttons">
-                <button>Generate Report</button>
-                <button onClick={()=>setAddingNote(prev=>!prev)}>+Add Note</button>
-            </div>
-            {notes.map((note, index)=>(
+            {report?generateReport:
+            <>
+                <div className="case-notes-buttons">
+                    <button onClick={()=>setReport(true)}>Generate Report</button>
+                    <button onClick={()=>setAddingNote(prev=>!prev)}>+Add Note</button>
+                </div>
+            
+            {notes.map((day, index)=>(
                 <>
-                {presentDate(note.dateTime, index-1)}
-                <Note caseId={caseId} deleteNote={deleteNote} editNoteEntry={editNoteEntry} note={note}/>
-                {/* <hr /> */}
+                    <div className="date">
+                        <h3>{day.date}</h3>
+                        <span>Entries: {day.entries.length}</span>
+                    </div>
+                    {day.entries.map(entry=>(
+                        <>
+                        <Note caseId={caseId} deleteNote={deleteNote} editNoteEntry={editNoteEntry} note={entry}/>
+                        </>
+                    ))}
                 </>
             ))}
-        </>
+            </>
+            }
+            
+            </>
     )
+
+
+    
 
     
 

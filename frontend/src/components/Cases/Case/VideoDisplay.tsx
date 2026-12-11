@@ -11,10 +11,11 @@ type Props = {
     addScreenshot: (id:string, videoId:string, name: string) => void    
     setShowingVideo: React.Dispatch<React.SetStateAction<boolean>>
     changeVideoName: (id: string, value: string) => void,
-    deleteVideo: (video:Video) => void
+    deleteVideo: (video:Video) => void,
+    downloadVideo: (video: Video) => Promise<void>
 }
 
-export default function VideoDisplay({video, caseId, addScreenshot, setShowingVideo, changeVideoName, deleteVideo}: Props){
+export default function VideoDisplay({video, caseId, addScreenshot, setShowingVideo, changeVideoName, deleteVideo, downloadVideo}: Props){
     const [editName, setEditName] = useState(false);
     const [nameField, setNameField] = useState<string>("");
     const videoRef = useRef<HTMLVideoElement>(null);
@@ -95,7 +96,7 @@ export default function VideoDisplay({video, caseId, addScreenshot, setShowingVi
                     <button onClick={()=>setShowingVideo(false)}>Back</button>
                     <button onClick={captureFrame}>Screenshot</button>
                     <button onClick={()=>deleteVideo(video)} className="delete-button">Delete Video</button>
-                    <button onClick={downloadVideo}>Download</button>
+                    <button onClick={()=>downloadVideo(video)}>Download</button>
 
                 </div>
                 <div className="opened-video">

@@ -13,7 +13,7 @@ export interface Case {
     caseInfo: CaseInfo,
     caseParticipants: CaseParticipants[],
     videos: Video[],
-    notes: Notes[],
+    notes: NoteStructured[],
     screenshots: Screenshot[]
 }
 
@@ -47,7 +47,7 @@ export interface Person {
     addresses: AddressField[]
 }
 
-interface CaseParticipants {    
+export interface CaseParticipants {    
     role: string,
     person: Person
 }
@@ -71,4 +71,17 @@ export interface CaseInfo{
     createdAt: string,
     status: string,
     caseType: string,
+}
+
+export interface NoteStructured{
+    date: string,
+    entries: NoteEntry[]
+}
+
+
+export interface NoteEntry{
+    id: string,
+    dateTime: string,
+    entry: string,
+    screenshotId: string
 }

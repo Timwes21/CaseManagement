@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import type { Notes } from "../../../dataModels";
+import type { NoteEntry, Notes, NoteStructured } from "../../../dataModels";
 import api from "../../../Services";
+import { Pencil, Trash, Check, X, Image, ImageIcon } from "lucide-react";
 
 type Props = {
     caseId: string,
-    note: Notes,
+    note: NoteEntry,
     editNoteEntry,
     deleteNote
 }
@@ -12,6 +13,7 @@ type Props = {
 export default function Note({caseId, note, editNoteEntry, deleteNote}: Props){
     const [entryField, setEntryField] = useState(note.entry);
     const [message, setMessage] = useState("");
+    const [imageShowing, setImageShowing] = useState(false);
     
     const deleteFunction = () => {
         deleteNote(note.id);
@@ -24,7 +26,6 @@ export default function Note({caseId, note, editNoteEntry, deleteNote}: Props){
     }
 
     useEffect(()=>{
-        console.log(caseId, note);
         
     }, [])
 
@@ -58,7 +59,6 @@ export default function Note({caseId, note, editNoteEntry, deleteNote}: Props){
             )
             .then(response=>{
                 console.log(response);
-                
             })
         }
         setEditNote(false);
@@ -68,25 +68,47 @@ export default function Note({caseId, note, editNoteEntry, deleteNote}: Props){
 
     const [editNote, setEditNote] = useState(false);
     return (
-        <>
-        <div className="note">
-            <div className="time">{presentTime()}</div>
-            {/* <img src={api.displayScreenshot(caseId, note.screenshotId)} alt="" /> */}
-            {editNote?
-            <>
-                <textarea value={entryField} onChange={e=>setEntryField(e.target.value)}></textarea>
-                <p>{message}</p>
-                <button onClick={()=>setEditNote(false)}>Cancel</button>
-                <button onClick={save}>Save</button>
-            </>:
-            <>
-                <p className="info">{note.entry}</p>
-                <div className="note-buttons">
-                    <button onClick={deleteFunction}>Delete</button>
-                    <button onClick={()=>setEditNote(true)}>Edit</button>
-                </div>
-            </>}
+        <div className="note-con">
+            <div className="note">
+                <div className="time">{presentTime()}</div>
+                {/* <img src={api.displayScreenshot(caseId, note.screenshotId)} alt="" /> */}
+                {editNote?
+                <div className="edit-entry">
+                    <textarea value={entryField} onChange={e=>setEntryField(e.target.value)}></textarea>
+                    {/* <p>{message}</p> */}
+                    <div className="edit-note-buttons">
+
+                        <button id="x" onClick={()=>setEditNote(false)}>
+                            <X size={25}/>
+                        </button>
+                        <button id="check" onClick={save}>
+                            <Check size={25}/>
+                        </button>
+                    </div>
+                </div>:
+                <div className="entry">
+                    <p className="info">{note.entry}</p>
+                    <div className="note-buttons">
+                        {note.screenshotId && <>
+                            <button onClick={()=>setImageShowing(!imageShowing)}>
+                                <Image size={16}/>
+                            </button>
+                        </>}
+                        <button onClick={()=>setEditNote(true)}>
+
+                            <Pencil size={16}/>
+                        </button>
+                        <button onClick={deleteFunction}>
+                            <Trash size={16}/>
+                        </button>
+                    </div>
+                </div>}
+            </div>
+            {imageShowing &&
+            <div className="img-con">
+                <img src={api.displayScreenshot(caseId, note.screenshotId)} alt="" />
+            </div>
+            }
         </div>
-        </>
     )
 }

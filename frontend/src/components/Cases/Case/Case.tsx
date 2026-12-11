@@ -4,8 +4,11 @@ import CaseOverview from "./Overview";
 import CaseNotes from "./Notes";
 import Screenshots from "./Screenshots";
 import Subject from "./Subject";
-import type { Case, Notes, Video } from "../../../dataModels";
+import type { Case, Notes, NoteStructured, Video } from "../../../dataModels";
 import api from "../../../Services";
+import type { CaseInfo, CaseParticipants } from "../../../dataModels";
+import Addresses from "./Addresses";
+// import type { Video } from "../../../DataModels/Video";
 const API_URL = import.meta.env.VITE_API_URL;
 
 type Props = {
@@ -22,7 +25,16 @@ type Props = {
 //     }
 // }
 
-type Section = "overview" | "subject" | "videos" | "notes" | "screenshots" | "vehicles";
+type Section = "overview" | "subject" | "videos" | "notes" | "screenshots" | "vehicles" | "addresses";
+
+// class CaseObject {
+//     id: string
+//     caseInfo: CaseInfo
+//     caseParticipants: CaseParticipants[]
+//     videos: Video[]
+//     notes: [],
+//     screenshots: []
+// }
 
 export default function Case({goBack, caseId}: Props){
     const [caseSection, setCaseSection] = useState<Section>("overview");
@@ -48,7 +60,7 @@ export default function Case({goBack, caseId}: Props){
             
             .then(response=>response.json())
             .then(data=>{
-                const {id, caseInfo, videos, notes, screenshots} = data;
+                // const {id, caseInfo, videos, notes, screenshots} = data;
                 setCaseSelected(prev=>({...prev, ...data}));
             })
             .then(()=>{
@@ -75,38 +87,47 @@ export default function Case({goBack, caseId}: Props){
     }
 
 
-    const addNotes = (newNote: Notes) => {
+    const addNotes = (newNote: NoteStructured) => {
         const newNotes = [...caseSelected.notes];
+        // const 
         newNotes.push(newNote);
         const newNotesSorted = newNotes.toSorted((a, b)=>{
-            return new Date(a.dateTime).getTime() - new Date(b.dateTime).getTime();
+            return new Date(a.date).getTime() - new Date(b.date).getTime();
         })
         setCaseSelected(prev=>({...prev, notes: newNotesSorted}));
     }
 
-    const deleteNote = (id: string) => {
-        const newNotes = caseSelected.notes.filter(note => note.id !== id);
+    const deleteNote = (id: string, date: string) => {
+        const notes = caseSelected.notes.map(day=>{
+            if (day.date === date){
+                day.entries.filter(entry=>entry.id !== id)
+            }
+            return day
+        })
 
         setCaseSelected(prev=>(
             {...prev, 
-                notes: [...newNotes]
+                notes: [...notes]
             }));
     }
 
-    const editNoteEntry = (entry: string, noteId: string) => {
-        let note = caseSelected.notes.find(note=>note.id === noteId);
-        note.entry = entry;
-        const newNotes = caseSelected.notes.map(note=>{
-            if (note.id === noteId){
-                note.entry = entry
+    const editNoteEntry = (date: string, text: string, noteId: string) => {
+        const notes = caseSelected.notes.map(day=>{
+            if (day.date === date){
+                day.entries.map(entry=>{
+                    if (entry.id == noteId){
+                        entry.entry = text
+                    }
+                    return entry
+                })
             }
-            return note
+            return day
         })
 
         
         setCaseSelected(prev=>(
             {...prev, 
-                notes: [...newNotes]
+                notes: [...notes]
             }));
     }
 
@@ -150,6 +171,7 @@ export default function Case({goBack, caseId}: Props){
     }
 
 
+
     return (
         <div className="case-info">
             <div className="case-buttons">
@@ -170,6 +192,7 @@ export default function Case({goBack, caseId}: Props){
                 <button className={`case-section-button ${caseSection == "notes"? "selected": ""}`} onClick={()=>setCaseSection("notes")}>Notes</button>
                 <button className={`case-section-button ${caseSection == "screenshots"? "selected": ""}`} onClick={selectSection("screenshots")}>Screenshots</button>
                 <button className={`case-section-button ${caseSection == "vehicles"? "selected": ""}`} onClick={selectSection("vehicles")}>Vehicles</button>
+                <button className={`case-section-button ${caseSection == "addresses"? "selected": ""}`} onClick={selectSection("addresses")}>Addresses</button>
             </div>
 
             
@@ -178,8 +201,42 @@ export default function Case({goBack, caseId}: Props){
             {caseSection == "screenshots" && <Screenshots screenshots={caseSelected.screenshots} caseId={caseId}/>}
             {caseSection == "subject" && <Subject/>}
             {caseSection == "videos" && <Videos removeFromVideos={removeFromVideos} addScreenshot={addScreenshot} changeVideoName={changeVideoName} addToVideos={addToVideos} videos={caseSelected.videos} caseId={caseId}/>}
+            {caseSection == "addresses" && <Addresses/>}
 
 
         </div>
     )
 }
+// [
+// {
+//     date: "2026-12-09",
+//     entries: [
+//             {
+//                 "id": "1",
+//                 "created_at": "2026-12-09T08:00:00-05:00",
+//                 "note": "Surveillance initiated."
+//             },
+//             {
+//                 "id": "2",
+//                 "created_at": "2026-12-09T09:30:00-05:00",
+//                 "note": "Subject exited residence."
+//             }
+//         ]
+// },
+//     date: "2026-12-09",
+//     entries: [
+//             {
+//                 id: "1",
+//                 created_at: "2026-12-09T08:00:00-05:00",
+//                 note: "Surveillance initiated."
+//             },
+//             {
+//                 id: "2",
+//                 created_at: "2026-12-09T09:30:00-05:00",
+//                 note: "Subject exited residence."
+//             }
+//         ]
+// ]
+
+
+    

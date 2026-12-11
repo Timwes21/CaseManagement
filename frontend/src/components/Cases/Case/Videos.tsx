@@ -3,6 +3,7 @@ import type { Video } from "../../../dataModels";
 import VideoDisplay from "./VideoDisplay";
 import api from "../../../Services";
 import UploadVideos from "./UploadVideos";
+import { Download, Trash } from "lucide-react";
 
 
 type Props = {
@@ -68,7 +69,14 @@ export default function Videos({caseId, videos, addScreenshot, addToVideos, chan
                             <p>{video.filename}</p>
                             <img src={api.getThumbnail(caseId, video.id)} alt="" />
                             <p>{new Date(video.recordTime).toLocaleString()}</p>
-                            <button>Download</button>
+                            <div className="icon-buttons">
+                                <button className="icon-button">
+                                    <Download size={16}/>
+                                </button>
+                                <button className="icon-button">
+                                    <Trash size={16}/>
+                                </button>
+                            </div>
                         </div>
                     ))}
                     </div>

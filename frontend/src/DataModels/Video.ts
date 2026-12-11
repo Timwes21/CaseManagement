@@ -8,7 +8,7 @@ interface Input {
     storageKey: string
 }
 
-class Video{
+export class Video{
     id: string
     filename: string
     recordTime: string

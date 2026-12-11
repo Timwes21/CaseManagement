@@ -4,7 +4,7 @@ use sqlx::{PgPool, postgres::PgRow};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 use chrono::{NaiveDate, DateTime, Utc};
-use crate::DataModels::{CaseInfo, Case, Notes, Video, Screenshot};
+use crate::DataModels::{CaseInfo, Case, Notes, Video, Screenshot, NoteStructured};
 
 #[derive(Debug, serde::Serialize, Deserialize)]
 struct CreateCaseInfo{
@@ -235,7 +235,7 @@ pub async fn get_cases(State(pool): State<PgPool>)->Result<Json<Vec<CaseRow>>, S
 pub async fn get_case(State(pool): State<PgPool>, Path(id): Path<uuid::Uuid>)->Result<Json<Case>, StatusCode>{
     println!("made it to get-case");
     let case_info_query = include_str!("sql_commands/get_case.sql");
-    let notes_query = include_str!("sql_commands/get_notes.sql");
+    let notes_query = include_str!("sql_commands/get_notes_structured.sql");
     let videos_query = include_str!("sql_commands/get_videos_list.sql");
     let screenshots_query = include_str!("sql_commands/get_screenshot.sql");
 
@@ -248,7 +248,7 @@ pub async fn get_case(State(pool): State<PgPool>, Path(id): Path<uuid::Uuid>)->R
         println!("{}", e);
         StatusCode::INTERNAL_SERVER_ERROR})?;
 
-    let notes = sqlx::query_as::<_, Notes>(notes_query)
+    let notes = sqlx::query_as::<_, NoteStructured>(notes_query)
     .bind(&id)
     .fetch_all(&pool)
     .await.map_err(|e| {

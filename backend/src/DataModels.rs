@@ -8,7 +8,7 @@ pub struct Case{
     pub case_info: CaseInfo,
     // case_participants: Vec<CaseParticipants>,
     pub videos: Vec<Video>,
-    pub notes: Vec<Notes>,
+    pub notes: Vec<NoteStructured>,
     pub screenshots: Vec<Screenshot>
 }
 
@@ -71,3 +71,22 @@ struct CaseParticipants {
 //     addresses: AddressField[]
 // }
 
+
+#[derive(Deserialize, sqlx::FromRow, Serialize, Debug, sqlx::Type)]
+pub struct NoteStructured{
+    date: String,
+    #[sqlx(json)]
+    entries: Vec<NoteEntry>
+}
+
+
+#[derive(Deserialize, sqlx::FromRow, Serialize, Debug, sqlx::Type)]
+#[serde(rename_all="camelCase")]
+pub struct NoteEntry{
+    pub id: uuid::Uuid,
+    #[serde(alias="date_time")]
+    pub date_time: DateTime<Utc>,
+    pub entry: String,
+    #[serde(alias="screenshot_id")]
+    pub screenshot_id: Option<uuid::Uuid>
+}

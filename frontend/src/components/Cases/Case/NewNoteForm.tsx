@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Notes, Screenshot } from "../../../dataModels";
+import type { Notes, NoteStructured, Screenshot } from "../../../dataModels";
 import api from "../../../Services";
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -11,7 +11,7 @@ interface NoteForm {
 type Props = {
     caseId: string,
     screenshots: Screenshot[],
-    addNotes: (newNote: Notes) => void,
+    addNotes: (newNote: NoteStructured) => void,
     setAddingNote: React.Dispatch<React.SetStateAction<boolean>>
 }
 
@@ -54,13 +54,15 @@ export default function NewNoteForm({caseId, screenshots, addNotes, setAddingNot
             .then(response=>response.json())
             .then(data=>{
                 data.noteId
-                addNotes(
+                // addNotes(
 
-                    {
-                        id: data.noteId,
-                        ...payload
-                    }
-                )
+                //     {
+                //         date: noteForm.dateTime
+                //         entries: []
+                //         id: data.noteId,
+                //         // ...payload
+                //     }
+                // )
                 setAddingNote(false);
             })
     }
@@ -71,7 +73,7 @@ export default function NewNoteForm({caseId, screenshots, addNotes, setAddingNot
     
     
     return (
-        <form className="add-note-form" action="" onSubmit={e=>submit(e)}>
+        <form className="add-note-form" action="" onSubmit={submit}>
             <div className="note-form-buttons">
                 <button type="button" onClick={()=>setAddingNote(prev=>!prev)}>Back</button>
                 <button type="submit">Submit</button>
@@ -99,7 +101,7 @@ export default function NewNoteForm({caseId, screenshots, addNotes, setAddingNot
             <div style={{width: "100%"}} className="field">
                 <label htmlFor="">Photo(Optional)</label>
 
-                <div className="screenshots">
+                <div className="screenshot-list">
 
 
                     {screenshots.map(screenshot=>(

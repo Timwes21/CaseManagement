@@ -173,15 +173,60 @@ nav{
 .case-notes{
   width: 80%;
 }
+.note-con{
+  border-bottom: .5px solid rgba(128, 128, 128, 0.6);
+}
 .note{
   display: flex;
-  flex-direction: column;
+  /* flex-direction: column; */
   align-items: flex-start;
   margin: 15px;
   font-family:Arial, Helvetica, sans-serif;
+  
+}
+
+.note-buttons button, .edit-entry button{
+  border: 0;
+  /* border-radius: 10px; */
+  /* font-size: large; */
+  color: white;
+}
+.note-buttons button:hover, .edit-entry button:hover{
+  background-color: #aa3bff;
 }
 .note p{
   margin: 2px;
+  
+}
+.time{
+  width: fit-content;
+  /* background-color: #9ca3af; */
+  /* height: 100px; */
+  align-self: center;
+}
+.entry{
+  display: flex;
+  padding: 10px;
+  justify-content: space-between;
+  width: 90%;
+  /* background-color: #f3f4f6; */
+}
+.edit-entry{
+  width: 90%;
+  background-color: #aa3bff;
+  display: flex;
+}
+.edit-entry textarea{
+  width: 100%;
+}
+.edit-note-buttons{
+  display: flex;
+}
+#x:hover{
+  background-color: red;
+}
+#check:hover{
+  background-color: rgb(0, 186, 0);
 }
 .info{
   color: rgb(255, 255, 255);
@@ -190,12 +235,33 @@ nav{
   text-align: left;
   
 }
+.img-con{
+  width: 100%;
+}
+.img-con img{
+  width: 40%;
+}
 .date-time{
   font-size: small;
+}
+.date{
+  background-color: rgb(38, 38, 38);
+  border-radius: 10px;
+  color: white;
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  /* text-shadow: 0px 0px 50px white; */
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+  /* padding: 10px; */
+  height: fit-content;
+  border: .15px solid rgb(105, 105, 105);
 }
 .case{
   width: 80%;
   padding: 5px;
+  background-color: #1f1f1f;
+  border-radius: 10px;
 
 }
 .case:hover{
@@ -447,7 +513,6 @@ nav{
 .video-list, .screenshot-list{
   width: 100%;
   display: grid;
-  background-color: #2e303a;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   box-sizing: border-box;
   gap: 10px;
@@ -519,6 +584,17 @@ margin: 10px;
 .note img{
   width: 80%;
 }
+.case-notes-buttons{
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 10px;
+}
+.case-notes-buttons button{
+  background-color: white;
+  border-radius: 10px;
+  color: black;
+}
 .checkbox{
   width: 20px;
   height: 20px;
@@ -526,4 +602,14 @@ margin: 10px;
 .field-checkbox{
   display: flex;
   align-items: center;
+}
+.icon-button{
+  background-color: #08060d00;
+  border: 0;
+  /* border-radius: 10px; */
+  /* font-size: large; */
+  color: white;
+}
+.icon-button:hover{
+  background-color: #aa3bff;
 }
